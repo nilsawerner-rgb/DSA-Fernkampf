@@ -144,7 +144,19 @@ main {
 .opt small { display: block; font-size: 0.75rem; color: var(--muted); }
 .opt.active { background: var(--chip-active); color: #fff; border-color: #7dd3fc; }
 .opt.active small { color: #e0f2fe; }
-.opt .val { font-weight: 700; }
+.opt .val {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.25);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.opt.active .val { background: rgba(255,255,255,0.25); }
 .opt.toggle { flex-basis: 100%; }
 
 .breakdown-card {
