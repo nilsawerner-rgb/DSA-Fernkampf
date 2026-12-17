@@ -28,9 +28,9 @@ const GROUPS = [
     id: 'deckung', title: 'Deckung des Ziels', type: 'single', def: 'keine',
     note: 'Deckung senkt die effektive Zielgröße: halb = 1 Größenkategorie kleiner, voll = 2 kleiner',
     options: [
-      { id: 'keine', label: 'Keine', mod: 0, shift: 0 },
-      { id: 'halb', label: 'Halb', mod: 0, shift: 1 },
-      { id: 'voll', label: 'Voll', mod: 0, shift: 2 },
+      { id: 'keine', label: 'Keine', mod: 0, shift: 0, noVal: true },
+      { id: 'halb', label: 'Halb (–1 Zielgröße)', mod: 0, shift: 1, noVal: true },
+      { id: 'voll', label: 'Voll (–2 Zielgrößen)', mod: 0, shift: 2, noVal: true },
     ],
   },
   {
@@ -291,7 +291,7 @@ function render() {
       const isActive = g.type === 'toggle' ? !!state[g.id] : state[g.id] === o.id;
       btn.className = 'opt' + (isActive ? ' active' : '') + (g.type === 'toggle' ? ' toggle' : '');
       btn.innerHTML = o.label + (o.sub ? '<small>' + o.sub + '</small>' : '') +
-        '<span class="val">' + fmt(o.mod || 0) + '</span>';
+        (o.noVal ? '' : '<span class="val">' + fmt(o.mod || 0) + '</span>');
       btn.addEventListener('click', () => {
         if (g.type === 'toggle') state[g.id] = !state[g.id];
         else state[g.id] = o.id;
