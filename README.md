@@ -1,11 +1,32 @@
-# DSA 4.1 Fernkampf-Rechner
+# DSA 4.1 Kampf-Rechner
 
 Statische, tablet-optimierte Web-App (reines HTML/CSS/JS, ohne Backend und ohne
-Abhängigkeiten): Alle Erschwernisse und Erleichterungen eines Fernkampfangriffs
-nach DSA 4.1 als große Touch-Optionen; die kumulierte Modifikation auf die
-FK-Probe wird live berechnet und aufgeschlüsselt.
+Abhängigkeiten) mit zwei Rechnern (Tabs): Fernkampf und Nahkampf. Alle
+Erschwernisse und Erleichterungen als große Touch-Optionen; die kumulierte
+Modifikation auf die Probe wird live berechnet und aufgeschlüsselt.
 
-## Umfang (DSA 4.1)
+## Nahkampf-Rechner (DSA 4.1)
+
+- Kampfgetümmel: –2
+- Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8 (wirkt auf die AT)
+- Position des Angreifers: höher +2 / niedriger –2
+- Zustand des Angreifers: kniend –2, liegend –4
+- Bewegung des Angreifers: gehen –2, rennen –4
+- Zustand des Ziels: liegend +2, wehrlos +4
+- Sicht: Stufe 1 –2, Stufe 2 –4, Stufe 3 –6, Stufe 4 (unsichtbar) = nur Glückstreffer
+- Kampf vom Reittier: mit SF Reitkampf ±0, ohne –2
+
+Sonderfertigkeiten / Manöver (DSA 4.1, Kodex des Schwertes):
+- Wuchtschlag I–III: –2/–4/–6 auf AT, dafür +2/+4/+6 TP
+- Finte I–III: –2/–4/–6 auf AT, Ziel –2/–4/–6 auf seine Abwehr (PA)
+- Sturmangriff: +2 AT
+- Hammerschlag: –4 AT, Ziel kann nicht parieren, nur ausweichen
+
+Optional kann der Basis-AT des Angreifers eingetragen werden; die effektive AT
+wird mit ausgegeben. Auswahl und AT-Wert werden lokal im Browser gespeichert
+(localStorage). Der aktive Tab wird ebenfalls gemerkt.
+
+## Fernkampf-Rechner (DSA 4.1)
 
 - Distanz: nah +2 / mittel ±0 / weit –2 (plus TP-Modifikator +1/–1)
 - Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8
