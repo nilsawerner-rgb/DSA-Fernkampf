@@ -46,6 +46,29 @@ main {
   gap: 14px;
 }
 
+.panel { display: none; }
+.panel.active { display: flex; }
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 14px;
+}
+.tab {
+  flex: 1;
+  min-height: 52px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+.tab.active { background: var(--chip-active); color: #fff; border-color: #7dd3fc; }
+
 .result-card {
   background: var(--card);
   border-radius: var(--radius);

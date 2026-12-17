@@ -1,11 +1,44 @@
-# DSA 4.1 Fernkampf-Rechner
+# DSA 4.1 Kampf-Rechner
 
 Statische, tablet-optimierte Web-App (reines HTML/CSS/JS, ohne Backend und ohne
-Abhängigkeiten): Alle Erschwernisse und Erleichterungen eines Fernkampfangriffs
-nach DSA 4.1 als große Touch-Optionen; die kumulierte Modifikation auf die
-FK-Probe wird live berechnet und aufgeschlüsselt.
+Abhängigkeiten) mit zwei Rechnern (Tabs): Fernkampf und Nahkampf. Alle
+Erschwernisse und Erleichterungen als große Touch-Optionen; die kumulierte
+Modifikation auf die Probe wird live berechnet und aufgeschlüsselt.
 
-## Umfang (DSA 4.1)
+## Nahkampf-Rechner (DSA 4.1)
+
+- Kampfgetümmel: –2
+- Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8 (wirkt auf die AT)
+- Position des Angreifers: höher +2 / niedriger –2
+- Zustand des Angreifers: kniend –2, liegend –4
+- Bewegung des Angreifers: gehen –2, rennen –4
+- Zustand des Ziels: liegend +2, wehrlos +4
+- Sicht: Stufe 1 –2, Stufe 2 –4, Stufe 3 –6, Stufe 4 (unsichtbar) = nur Glückstreffer
+- Kampf vom Reittier: mit SF Reitkampf ±0, ohne –2
+
+Sonderfertigkeiten / Manöver (DSA 4.1, Wege des Schwertes / MBK):
+- Wuchtschlag: Ansage X –X auf AT, +X TP (ohne SF nur halbe Ansage)
+- Finte: Ansage X –X auf AT, –X auf die Abwehr (PA/Ausweichen) des Ziels
+- Sturmangriff: –4 AT (4 Schritt Anlauf, Reaktion aufgeben), TP +4 + GS
+- Hammerschlag: –8 AT (höhere INI, kein Schild beim Ziel, Reaktion aufgeben), TP inkl. Aufschlägen verdreifacht, keine Parade möglich
+- Angriff zum Niederwerfen: –4 AT; TP > KK: KK-Probe (misslungen: am Boden, INI –2W6), TP > 2×KK automatisch am Boden
+- Todesstoß: –8 AT (Dolche/Fechtwaffen/Speere, + halber RS des Ziels), RS wird umgangen, TP verdoppelt, mind. 2 Wunden
+- Gezielter Stich: –4 AT (Dolche/Fechtwaffen/Speere, + halber RS), RS wird umgangen, mind. 1 Wunde
+- Betäubungsschlag: Stäbe –2, Hiebwaffen/Kettenstäbe –4, andere Waffen –8 (TP(A) –2); SP(A) > KO: KO-Probe, sonst 1W6 SR bewusstlos, > 2×KO sofort
+- Befreiungsschlag: –4 je Gegner (max. 3, Reaktion aufgeben), Gegner: TP, INI –1W6, um 1 DK zurückgedrängt
+- Entwaffnen: –8 AT (benötigt SF Finte, kein Schild), Ziel: KK+8-Probe, sonst Waffe verloren
+- Umreißen: –8 AT (kein Schild/Parierwaffe), Ziel nur eingeschränkt reagierbar, sonst GE-Probe, sonst am Boden
+- Schildspalter: –8 AT (um den PA-Bonus des Schildes erleichtert), Bruchtest +4 für den Schild
+
+Nicht abgebildet sind Mehrfachangriffe (Klingensturm, Doppelangriff, Tod von
+Links) und mehr Kampfrunden laufende Manöver (Ausfall), da sie über die
+Einzel-Proben-Berechnung dieses Rechners hinausgehen.
+
+Optional kann der Basis-AT des Angreifers eingetragen werden; die effektive AT
+wird mit ausgegeben. Auswahl und AT-Wert werden lokal im Browser gespeichert
+(localStorage). Der aktive Tab wird ebenfalls gemerkt.
+
+## Fernkampf-Rechner (DSA 4.1)
 
 - Distanz: nah +2 / mittel ±0 / weit –2 (plus TP-Modifikator +1/–1)
 - Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8
