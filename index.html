@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DSA 4.1 Fernkampf-Rechner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fernkampf-Rechner <span class="edition">DSA 4.1</span></h1>
+  <p class="subtitle">Kumulierte Erschwernis / Erleichterung auf die Fernkampfprobe (FK)</p>
+</header>
+
+<main>
+  <section class="result-card" id="resultCard">
+    <div class="result-main">
+      <div class="result-value" id="resultValue">±0</div>
+      <div class="result-label" id="resultLabel">keine Modifikatoren</div>
+    </div>
+    <div class="result-fk" id="resultFk" hidden>
+      Eff. FK: <strong id="effFk">–</strong>
+    </div>
+    <div class="result-tp" id="resultTp" hidden></div>
+    <div class="luck-hint" id="luckHint" hidden>⚠ Nur Glückstreffer möglich (gewürfelte 1 auf W20)</div>
+    <button class="reset-btn" id="btnReset">Zurücksetzen</button>
+  </section>
+
+  <section class="fk-input-card">
+    <label for="fkBase">Basis-FK des Schützen (optional):</label>
+    <input type="number" id="fkBase" inputmode="numeric" min="0" max="40" placeholder="z. B. 14">
+  </section>
+
+  <section id="groups"></section>
+
+  <section class="breakdown-card">
+    <h2>Aufschlüsselung</h2>
+    <ul id="breakdown"><li class="empty">Noch keine Modifikatoren aktiv.</li></ul>
+  </section>
+</main>
+
+<footer>
+  Modifikatoren nach DSA 4.1 (Basisregelwerk / Wege des Schwertes, Fernkampf S. 96 / Regelwerk S. 241ff). Werte kumulieren sich.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
