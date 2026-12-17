@@ -217,36 +217,72 @@ const NK_GROUPS = [
   },
   {
     id: 'sf', title: 'Sonderfertigkeiten / Manöver (optional)', type: 'sf', def: {},
+    note: 'Werte nach WdS/MBK: Ansage = Erschwernis auf die eigene AT; bei Manövern mit „Reaktion aufgeben" entfällt die Abwehr in der Kampfrunde',
     groups: [
       {
-        id: 'wuchtschlag', title: 'Wuchtschlag', type: 'single', def: 'aus',
-        note: 'Erhöht die TP auf Kosten der Attacke',
-        options: [
-          { id: 'aus', label: 'Ohne', mod: 0 },
-          { id: '1', label: 'Stufe I', mod: -2, tp: '+2 TP' },
-          { id: '2', label: 'Stufe II', mod: -4, tp: '+4 TP' },
-          { id: '3', label: 'Stufe III', mod: -6, tp: '+6 TP' },
-        ],
+        id: 'wuchtschlag', title: 'Wuchtschlag: Ansage X', type: 'slider', def: 0, min: 0, max: 8, unit: ' Ansage',
+        note: 'Je Ansagepunkt: –1 auf AT, +1 TP (ohne SF nur halbe Ansage wirksam)',
+        sliderMod(sf) { const n = sf.wuchtschlag || 0; return n ? -n : 0; },
       },
       {
-        id: 'finte', title: 'Finte', type: 'single', def: 'aus',
-        note: 'Senkt die Abwehr (PA) des Ziels um den Stufenwert',
-        options: [
-          { id: 'aus', label: 'Ohne', mod: 0 },
-          { id: '1', label: 'Stufe I', mod: -2, pa: 2 },
-          { id: '2', label: 'Stufe II', mod: -4, pa: 4 },
-          { id: '3', label: 'Stufe III', mod: -6, pa: 6 },
-        ],
+        id: 'finte', title: 'Finte: Ansage X', type: 'slider', def: 0, min: 0, max: 8, unit: ' Ansage',
+        note: 'Je Ansagepunkt: –1 auf AT, –1 auf die Abwehr (PA/Ausweichen) des Ziels',
+        sliderMod(sf) { const n = sf.finte || 0; return n ? -n : 0; },
       },
       {
         id: 'sturmangriff', title: 'Sturmangriff', type: 'toggle', def: false,
-        note: 'Angriff aus vollem Lauf gegen ein Ziel in Reichweite',
-        options: [{ id: 'sturm', label: 'Sturmangriff', mod: 2 }],
+        note: '4 Schritt Anlauf, Reaktion wird aufgegeben; TP +4 + GS',
+        options: [{ id: 'sturm', label: 'Sturmangriff', mod: -4 }],
       },
       {
         id: 'hammerschlag', title: 'Hammerschlag', type: 'toggle', def: false,
-        note: 'Ziel kann nicht parieren, nur ausweichen',
-        options: [{ id: 'hammer', label: 'Hammerschlag', mod: -4 }],
+        note: 'Höhere INI nötig, Ziel führt keinen Schild, Reaktion wird aufgegeben; TP (inkl. Aufschläge) werden verdreifacht',
+        options: [{ id: 'hammer', label: 'Hammerschlag', mod: -8 }],
+      },
+      {
+        id: 'niederwerfen', title: 'Angriff zum Niederwerfen', type: 'toggle', def: false,
+        note: 'TP > KK des Ziels: KK-Probe (misslungen: am Boden, INI –2W6); TP > 2×KK: automatisch am Boden',
+        options: [{ id: 'nieder', label: 'Niederwerfen', mod: -4 }],
+      },
+      {
+        id: 'todesstoss', title: 'Todesstoß', type: 'toggle', def: false,
+        note: 'Nur Dolche, Fechtwaffen, Speere; höhere INI, kein Schild beim Ziel, Reaktion wird aufgegeben. Zusätzlich halber RS des Ziels als Erschwernis',
+        options: [{ id: 'tod', label: 'Todesstoß', mod: -8 }],
+      },
+      {
+        id: 'gezielterStich', title: 'Gezielter Stich', type: 'toggle', def: false,
+        note: 'Nur Dolche, Fechtwaffen, Speere. Zusätzlich halber RS des Ziels als Erschwernis',
+        options: [{ id: 'stich', label: 'Gezielter Stich', mod: -4 }],
+      },
+      {
+        id: 'betaubungsschlag', title: 'Betäubungsschlag (je Waffe)', type: 'single', def: 'aus',
+        note: 'SP(A) > KO des Ziels: KO-Probe, sonst 1W6 SR bewusstlos; SP(A) > 2×KO: sofort bewusstlos',
+        options: [
+          { id: 'aus', label: 'Ohne', mod: 0 },
+          { id: 'staebe', label: 'Stäbe', mod: -2 },
+          { id: 'hieb', label: 'Hiebwaffen, Kettenstäbe', mod: -4 },
+          { id: 'andere', label: 'Andere Waffen', sub: 'TP(A) –2', mod: -8 },
+        ],
+      },
+      {
+        id: 'befreiungsschlag', title: 'Befreiungsschlag: Gegner', type: 'slider', def: 0, min: 0, max: 3, unit: ' Gegner',
+        note: '–4 je Gegner (max. 3), Reaktion wird aufgegeben; Gegner erleiden TP, INI –1W6 und werden um 1 DK zurückgedrängt',
+        sliderMod(sf) { const n = sf.befreiungsschlag || 0; return n ? -4 * n : 0; },
+      },
+      {
+        id: 'entwaffnen', title: 'Entwaffnen', type: 'toggle', def: false,
+        note: 'Benötigt SF Finte, kein Schild; Ziel kann mit KK+8-Probe den Waffenverlust verhindern',
+        options: [{ id: 'entw', label: 'Entwaffnen', mod: -8 }],
+      },
+      {
+        id: 'umreissen', title: 'Umreißen', type: 'toggle', def: false,
+        note: 'Kein Schild/Parierwaffe beim Angreifer; Ziel kann nur eingeschränkt reagieren, sonst GE-Probe, sonst am Boden',
+        options: [{ id: 'umr', label: 'Umreißen', mod: -8 }],
+      },
+      {
+        id: 'schildspalter', title: 'Schildspalter', type: 'toggle', def: false,
+        note: 'AT um den PA-Bonus des gegnerischen Schildes erleichtert; Bruchtest +4 für den Schild',
+        options: [{ id: 'spalter', label: 'Schildspalter', mod: -8 }],
       },
     ],
   },
@@ -321,30 +357,84 @@ function fkSf(state, ctx) {
 
 function nkSf(state, ctx) {
   const sf = state.sf;
+  const sub = id => getSfGroup(TOOLS.nk, id);
 
-  const wuchtOpt = getOption(getSfGroup(TOOLS.nk, 'wuchtschlag'), sf.wuchtschlag);
-  if (wuchtOpt && wuchtOpt.mod) {
-    ctx.total += wuchtOpt.mod;
-    if (wuchtOpt.tp) ctx.tpNotes.push(wuchtOpt.tp);
-    ctx.entries.push({ group: 'Wuchtschlag ' + wuchtOpt.label, label: 'TP-Bonus ' + wuchtOpt.tp, mod: wuchtOpt.mod });
+  const wucht = sf.wuchtschlag || 0;
+  if (wucht > 0) {
+    ctx.total -= wucht;
+    ctx.tpNotes.push('+' + wucht + ' TP (Wuchtschlag)');
+    ctx.entries.push({ group: 'Wuchtschlag', label: 'Ansage ' + wucht, mod: -wucht });
   }
 
-  const finteOpt = getOption(getSfGroup(TOOLS.nk, 'finte'), sf.finte);
-  if (finteOpt && finteOpt.mod) {
-    ctx.total += finteOpt.mod;
-    ctx.effectNotes.push('Ziel: –' + finteOpt.pa + ' auf seine Abwehr (PA)');
-    ctx.entries.push({ group: 'Finte ' + finteOpt.label, label: 'Ziel –' + finteOpt.pa + ' auf PA', mod: finteOpt.mod });
+  const finte = sf.finte || 0;
+  if (finte > 0) {
+    ctx.total -= finte;
+    ctx.effectNotes.push('Ziel: –' + finte + ' auf seine Abwehr (PA/Ausweichen)');
+    ctx.entries.push({ group: 'Finte', label: 'Ansage ' + finte, mod: -finte });
   }
 
   if (sf.sturmangriff) {
-    ctx.total += 2;
-    ctx.entries.push({ group: 'Sturmangriff', label: 'Angriff aus vollem Lauf', mod: 2 });
+    ctx.total -= 4;
+    ctx.tpNotes.push('TP +4 + GS (Sturmangriff)');
+    ctx.entries.push({ group: 'Sturmangriff', label: '4 Schritt Anlauf, Reaktion aufgeben', mod: -4 });
   }
 
   if (sf.hammerschlag) {
-    ctx.total += -4;
+    ctx.total -= 8;
+    ctx.effectNotes.push('TP (inkl. Aufschläge) verdreifacht');
     ctx.effectNotes.push('Ziel kann nicht parieren, nur ausweichen');
-    ctx.entries.push({ group: 'Hammerschlag', label: 'Abwehr nicht möglich', mod: -4 });
+    ctx.entries.push({ group: 'Hammerschlag', label: 'höhere INI, kein Schild beim Ziel, Reaktion aufgeben', mod: -8 });
+  }
+
+  if (sf.niederwerfen) {
+    ctx.total -= 4;
+    ctx.effectNotes.push('TP > KK: KK-Probe (misslungen: am Boden, INI –2W6); TP > 2×KK: automatisch am Boden');
+    ctx.entries.push({ group: 'Niederwerfen', label: 'Angriff zum Niederwerfen', mod: -4 });
+  }
+
+  if (sf.todesstoss) {
+    ctx.total -= 8;
+    ctx.effectNotes.push('RS wird umgangen (TP als SP), TP verdoppelt, mind. 2 Wunden');
+    ctx.entries.push({ group: 'Todesstoß', label: 'zusätzlich halber RS des Ziels', mod: -8 });
+  }
+
+  if (sf.gezielterStich) {
+    ctx.total -= 4;
+    ctx.effectNotes.push('RS wird umgangen (TP als SP), mind. 1 Wunde');
+    ctx.entries.push({ group: 'Gezielter Stich', label: 'zusätzlich halber RS des Ziels', mod: -4 });
+  }
+
+  const betaubung = getOption(sub('betaubungsschlag'), sf.betaubungsschlag);
+  if (betaubung && betaubung.id !== 'aus') {
+    ctx.total += betaubung.mod;
+    ctx.effectNotes.push('SP(A) > KO: KO-Probe, sonst 1W6 SR bewusstlos; SP(A) > 2×KO: sofort bewusstlos');
+    ctx.entries.push({ group: 'Betäubungsschlag (' + betaubung.label + ')', label: 'nur TP(A), kein echter Schaden', mod: betaubung.mod });
+  }
+
+  const befreiung = sf.befreiungsschlag || 0;
+  if (befreiung > 0) {
+    const mod = -4 * befreiung;
+    ctx.total += mod;
+    ctx.effectNotes.push(befreiung + ' Gegner: TP, INI –1W6, um 1 DK zurückgedrängt');
+    ctx.entries.push({ group: 'Befreiungsschlag', label: befreiung + ' Gegner, Reaktion aufgeben', mod });
+  }
+
+  if (sf.entwaffnen) {
+    ctx.total -= 8;
+    ctx.effectNotes.push('Ziel: KK+8-Probe, sonst Waffe verloren');
+    ctx.entries.push({ group: 'Entwaffnen', label: 'benötigt SF Finte, kein Schild', mod: -8 });
+  }
+
+  if (sf.umreissen) {
+    ctx.total -= 8;
+    ctx.effectNotes.push('Ziel kann nur eingeschränkt reagieren (meisterl. Ausweichen / PA+8), sonst GE-Probe, sonst am Boden');
+    ctx.entries.push({ group: 'Umreißen', label: 'kein Schild/Parierwaffe beim Angreifer', mod: -8 });
+  }
+
+  if (sf.schildspalter) {
+    ctx.total -= 8;
+    ctx.effectNotes.push('Bruchtest +4 für den gegnerischen Schild; AT um dessen PA-Bonus erleichtert');
+    ctx.entries.push({ group: 'Schildspalter', label: 'Angriff gegen den Schild', mod: -8 });
   }
 }
 
@@ -523,7 +613,7 @@ function renderSfGroup(tool, wrap) {
         '<span class="group-sum">' + (mod ? fmt(mod) : '±0') + '</span></div>' +
         (sub.note ? '<p class="group-note">' + sub.note + '</p>' : '') +
         '<div class="slider-row"><input type="range" min="' + sub.min + '" max="' + sub.max + '" step="1" value="' + n + '" id="sl_' + tool.id + '_' + sub.id + '">' +
-        '<span class="slider-val" id="slv_' + tool.id + '_' + sub.id + '">' + n + ' TP</span></div>';
+        '<span class="slider-val" id="slv_' + tool.id + '_' + sub.id + '">' + n + (sub.unit || ' TP') + '</span></div>';
       sec.appendChild(box);
       const sl = box.querySelector('#sl_' + tool.id + '_' + sub.id);
       sl.addEventListener('input', () => {

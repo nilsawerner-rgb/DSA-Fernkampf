@@ -16,11 +16,23 @@ Modifikation auf die Probe wird live berechnet und aufgeschlüsselt.
 - Sicht: Stufe 1 –2, Stufe 2 –4, Stufe 3 –6, Stufe 4 (unsichtbar) = nur Glückstreffer
 - Kampf vom Reittier: mit SF Reitkampf ±0, ohne –2
 
-Sonderfertigkeiten / Manöver (DSA 4.1, Kodex des Schwertes):
-- Wuchtschlag I–III: –2/–4/–6 auf AT, dafür +2/+4/+6 TP
-- Finte I–III: –2/–4/–6 auf AT, Ziel –2/–4/–6 auf seine Abwehr (PA)
-- Sturmangriff: +2 AT
-- Hammerschlag: –4 AT, Ziel kann nicht parieren, nur ausweichen
+Sonderfertigkeiten / Manöver (DSA 4.1, Wege des Schwertes / MBK):
+- Wuchtschlag: Ansage X –X auf AT, +X TP (ohne SF nur halbe Ansage)
+- Finte: Ansage X –X auf AT, –X auf die Abwehr (PA/Ausweichen) des Ziels
+- Sturmangriff: –4 AT (4 Schritt Anlauf, Reaktion aufgeben), TP +4 + GS
+- Hammerschlag: –8 AT (höhere INI, kein Schild beim Ziel, Reaktion aufgeben), TP inkl. Aufschlägen verdreifacht, keine Parade möglich
+- Angriff zum Niederwerfen: –4 AT; TP > KK: KK-Probe (misslungen: am Boden, INI –2W6), TP > 2×KK automatisch am Boden
+- Todesstoß: –8 AT (Dolche/Fechtwaffen/Speere, + halber RS des Ziels), RS wird umgangen, TP verdoppelt, mind. 2 Wunden
+- Gezielter Stich: –4 AT (Dolche/Fechtwaffen/Speere, + halber RS), RS wird umgangen, mind. 1 Wunde
+- Betäubungsschlag: Stäbe –2, Hiebwaffen/Kettenstäbe –4, andere Waffen –8 (TP(A) –2); SP(A) > KO: KO-Probe, sonst 1W6 SR bewusstlos, > 2×KO sofort
+- Befreiungsschlag: –4 je Gegner (max. 3, Reaktion aufgeben), Gegner: TP, INI –1W6, um 1 DK zurückgedrängt
+- Entwaffnen: –8 AT (benötigt SF Finte, kein Schild), Ziel: KK+8-Probe, sonst Waffe verloren
+- Umreißen: –8 AT (kein Schild/Parierwaffe), Ziel nur eingeschränkt reagierbar, sonst GE-Probe, sonst am Boden
+- Schildspalter: –8 AT (um den PA-Bonus des Schildes erleichtert), Bruchtest +4 für den Schild
+
+Nicht abgebildet sind Mehrfachangriffe (Klingensturm, Doppelangriff, Tod von
+Links) und mehr Kampfrunden laufende Manöver (Ausfall), da sie über die
+Einzel-Proben-Berechnung dieses Rechners hinausgehen.
 
 Optional kann der Basis-AT des Angreifers eingetragen werden; die effektive AT
 wird mit ausgegeben. Auswahl und AT-Wert werden lokal im Browser gespeichert
