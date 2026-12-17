@@ -1,8 +1,8 @@
 'use strict';
 
-const LS_KEY = 'dsa41_fernkampf_v1';
+const LS_KEY = 'dsa41_fernkampf_v2';
 
-// Modifikatoren nach DSA 4.1 (Basisregelwerk / Wege des Schwertes).
+// Modifikatoren nach DSA 4.1 (Basisregelwerk / Kodex des Schwertes).
 // mod = Wirkung auf die FK-Probe: positiv = Erleichterung, negativ = Erschwernis.
 const GROUPS = [
   {
@@ -88,13 +88,60 @@ const GROUPS = [
     note: 'Ziel befindet sich im Nahkampf mit anderen',
     options: [{ id: 'getuemmel', label: 'Schuss ins Kampfgetümmel', mod: -2 }],
   },
+  {
+    id: 'sf', title: 'Sonderfertigkeiten / Manöver (optional)', type: 'sf', def: {},
+    note: 'Scharfschütze wirkt nur auf Erschwernisse aus Distanz, Größe und Bewegung; Riskanter Schuss ignoriert bis zu 4 Erschwernis',
+    groups: [
+      {
+        id: 'scharfschuetze', title: 'Scharfschütze (passiv)', type: 'single', def: 'aus',
+        options: [
+          { id: 'aus', label: 'Ohne', mod: 0 },
+          { id: '1', label: 'Stufe I', mod: 2 },
+          { id: '2', label: 'Stufe II', mod: 4 },
+        ],
+      },
+      {
+        id: 'riskSchuss', title: 'Riskanter Schuss', type: 'toggle', def: false,
+        note: '+1 Aktion, danach 1 Stufe Betäubung',
+        options: [{ id: 'risk', label: 'Riskanter Schuss (bis zu 4 Erschwernis ignorieren)', mod: 4 }],
+      },
+      {
+        id: 'praeziser', title: 'Präziser Schuss/Wurf', type: 'single', def: 'aus',
+        options: [
+          { id: 'aus', label: 'Ohne', mod: 0 },
+          { id: '1', label: 'Stufe I', mod: -2, tp: '+2 TP' },
+          { id: '2', label: 'Stufe II', mod: -4, tp: '+4 TP' },
+          { id: '3', label: 'Stufe III', mod: -6, tp: '+6 TP' },
+        ],
+      },
+      {
+        id: 'kernschuss', title: 'Kernschuss (Schuss aus der Angriffsdistanz)', type: 'single', def: 'aus',
+        options: [
+          { id: 'aus', label: 'Ohne', mod: 0 },
+          { id: '1', label: 'Stufe I', mod: -4 },
+          { id: '2', label: 'Stufe II', mod: -2 },
+          { id: '3', label: 'Stufe III', mod: 0 },
+        ],
+      },
+      {
+        id: 'gezielt', title: 'Gezielter Schuss: angesagte TP (max 4)', type: 'slider', def: 0, min: 0, max: 4,
+        note: 'Je angesagtem TP: –3 auf FK (mit Meisterschütze –2), dafür +1 TP',
+      },
+      {
+        id: 'meisterschuetze', title: 'Meisterschütze', type: 'toggle', def: false,
+        note: 'Gezielter Schuss kostet nur –2 statt –3 pro angesagtem TP',
+        options: [{ id: 'ms', label: 'Meisterschütze gelernt', mod: 0 }],
+      },
+    ],
+  },
 ];
 
 const SIZE_ORDER = ['winzig', 'klein', 'mittel', 'gross', 'riesig'];
+const SCHARFSCHUETZE_IDS = ['distanz', 'groesse', 'zielBewegung', 'haken', 'schuetzeBewegung'];
 
 function defaultState() {
   const s = {};
-  for (const g of GROUPS) s[g.id] = g.def;
+  for (const g of GROUPS) s[g.id] = g.type === 'sf' ? {} : g.def;
   return s;
 }
 
@@ -104,7 +151,16 @@ function loadState() {
     if (!raw) return defaultState();
     const s = defaultState();
     for (const g of GROUPS) {
-      if (raw[g.id] !== undefined && g.options.some(o => o.id === raw[g.id])) s[g.id] = raw[g.id];
+      if (g.type === 'sf') {
+        for (const sub of g.groups) {
+          const v = raw[g.id] && raw[g.id][sub.id];
+          if (sub.type === 'slider') s[g.id][sub.id] = (typeof v === 'number' && v >= sub.min && v <= sub.max) ? v : sub.def;
+          else if (sub.options.some(o => o.id === v)) s[g.id][sub.id] = v;
+          else s[g.id][sub.id] = sub.def;
+        }
+      } else if (raw[g.id] !== undefined && g.options.some(o => o.id === raw[g.id])) {
+        s[g.id] = raw[g.id];
+      }
     }
     return s;
   } catch (e) {
@@ -120,13 +176,14 @@ function saveState() {
 
 function getGroup(id) { return GROUPS.find(g => g.id === id); }
 function getOption(g, id) { return g.options.find(o => o.id === id); }
+function sfState(subId) { return state.sf[subId]; }
+function getSfGroup(subId) { return getGroup('sf').groups.find(g => g.id === subId); }
 
 function fmt(v) {
   if (v > 0) return '+' + v;
   return String(v);
 }
 
-// Effektive Zielgröße unter Berücksichtigung der Deckung.
 function effectiveSize() {
   const deckung = getOption(getGroup('deckung'), state.deckung);
   const shift = deckung ? (deckung.shift || 0) : 0;
@@ -138,27 +195,77 @@ function compute() {
   const entries = [];
   let total = 0;
   let luck = null;
-  let tpNote = null;
+  const tpNotes = [];
 
   for (const g of GROUPS) {
+    if (g.type === 'sf') continue;
     const opt = g.type === 'toggle' ? (state[g.id] ? g.options[0] : null) : getOption(g, state[g.id]);
     if (!opt) continue;
     let mod = opt.mod || 0;
     let label = opt.label;
-
     if (g.id === 'groesse') {
       const eff = effectiveSize();
       const effOpt = getOption(g, eff);
       mod = effOpt.mod;
       if (eff !== state.groesse) label = opt.label + ' (durch Deckung: ' + effOpt.label + ')';
     }
-
     total += mod;
     if (opt.luck) luck = opt.luckLabel || 'Nur Glückstreffer möglich (gewürfelte 1 auf W20)';
-    if (opt.tp) tpNote = opt.tp;
+    if (opt.tp) tpNotes.push(opt.tp);
     entries.push({ group: g.title, label, mod });
   }
-  return { entries, total, luck, tpNote };
+
+  // Sonderfertigkeiten
+  const sf = state.sf;
+  const scharfOpt = getOption(getSfGroup('scharfschuetze'), sf.scharfschuetze);
+  if (scharfOpt && scharfOpt.mod) {
+    let subtotal = 0;
+    for (const id of SCHARFSCHUETZE_IDS) {
+      const g = getGroup(id);
+      const opt = g.type === 'toggle' ? (state[id] ? g.options[0] : null) : getOption(g, state[id]);
+      if (!opt) continue;
+      let m = opt.mod || 0;
+      if (id === 'groesse') m = getOption(g, effectiveSize()).mod;
+      subtotal += m;
+    }
+    const bonus = subtotal < 0 ? Math.min(scharfOpt.mod, -subtotal) : 0;
+    if (bonus) {
+      total += bonus;
+      entries.push({ group: 'Scharfschütze ' + scharfOpt.label, label: 'senkt Erschwernis aus Distanz/Größe/Bewegung', mod: bonus });
+    }
+  }
+
+  const praezOpt = getOption(getSfGroup('praeziser'), sf.praeziser);
+  if (praezOpt && praezOpt.mod) {
+    total += praezOpt.mod;
+    if (praezOpt.tp) tpNotes.push(praezOpt.tp);
+    entries.push({ group: 'Präziser Schuss/Wurf ' + praezOpt.label, label: 'TP-Bonus ' + praezOpt.tp, mod: praezOpt.mod });
+  }
+
+  const kernOpt = getOption(getSfGroup('kernschuss'), sf.kernschuss);
+  if (kernOpt && kernOpt.id !== 'aus') {
+    total += kernOpt.mod;
+    entries.push({ group: 'Kernschuss ' + kernOpt.label, label: 'Schuss aus der Angriffsdistanz', mod: kernOpt.mod });
+  }
+
+  const gezielt = sf.gezielt || 0;
+  if (gezielt > 0) {
+    const per = sf.meisterschuetze ? 2 : 3;
+    const mod = -per * gezielt;
+    total += mod;
+    tpNotes.push('+' + gezielt + ' TP');
+    entries.push({ group: 'Gezielter Schuss', label: gezielt + ' TP angesagt (–' + per + ' je TP' + (sf.meisterschuetze ? ', Meisterschütze' : '') + ')', mod });
+  }
+
+  if (sf.riskSchuss) {
+    const bonus = total < 0 ? Math.min(4, -total) : 0;
+    if (bonus) {
+      total += bonus;
+      entries.push({ group: 'Riskanter Schuss', label: 'ignoriert bis zu 4 Erschwernis', mod: bonus });
+    }
+  }
+
+  return { entries, total, luck, tpNotes };
 }
 
 function render() {
@@ -166,14 +273,12 @@ function render() {
   wrap.innerHTML = '';
 
   for (const g of GROUPS) {
+    if (g.type === 'sf') { renderSfGroup(wrap); continue; }
     const sec = document.createElement('section');
     sec.className = 'group';
     const active = g.type === 'toggle' ? (state[g.id] ? g.options[0] : null) : getOption(g, state[g.id]);
     let mod = active ? (active.mod || 0) : 0;
-    if (g.id === 'groesse') {
-      const eff = effectiveSize();
-      mod = getOption(g, eff).mod;
-    }
+    if (g.id === 'groesse') mod = getOption(g, effectiveSize()).mod;
 
     sec.innerHTML =
       '<h2>' + g.title + '<span class="group-sum">' + (mod ? fmt(mod) : '±0') + '</span></h2>' +
@@ -217,7 +322,7 @@ function render() {
   }
 
   const tp = document.getElementById('resultTp');
-  if (r.tpNote) { tp.hidden = false; tp.textContent = 'Schaden: ' + r.tpNote; }
+  if (r.tpNotes.length) { tp.hidden = false; tp.textContent = 'Schaden: ' + r.tpNotes.join(', '); }
   else tp.hidden = true;
 
   document.getElementById('luckHint').hidden = !r.luck;
@@ -234,6 +339,61 @@ function render() {
     '<li><span><strong>Gesamt</strong></span><span class="bval ' +
       (r.total > 0 ? 'positive' : r.total < 0 ? 'negative' : 'zero') + '"><strong>' + fmt(r.total) + '</strong></span></li>';
   }
+}
+
+function renderSfGroup(wrap) {
+  const g = getGroup('sf');
+  const sec = document.createElement('section');
+  sec.className = 'group';
+  sec.innerHTML = '<h2>' + g.title + '</h2>' + (g.note ? '<p class="group-note">' + g.note + '</p>' : '');
+
+  for (const sub of g.groups) {
+    const box = document.createElement('div');
+    box.className = 'sf-item';
+    if (sub.type === 'slider') {
+      const n = state.sf[sub.id] || 0;
+      const per = state.sf.meisterschuetze ? 2 : 3;
+      box.innerHTML =
+        '<div class="sf-head"><strong>' + sub.title + '</strong>' +
+        '<span class="group-sum">' + (n ? fmt(-per * n) : '±0') + '</span></div>' +
+        (sub.note ? '<p class="group-note">' + sub.note + '</p>' : '') +
+        '<div class="slider-row"><input type="range" min="' + sub.min + '" max="' + sub.max + '" step="1" value="' + n + '" id="sl_' + sub.id + '">' +
+        '<span class="slider-val" id="slv_' + sub.id + '">' + n + ' TP</span></div>';
+      sec.appendChild(box);
+      const sl = box.querySelector('#sl_' + sub.id);
+      sl.addEventListener('input', () => {
+        state.sf[sub.id] = parseInt(sl.value, 10);
+        saveState();
+        render();
+      });
+    } else {
+      const active = sub.type === 'toggle' ? (state.sf[sub.id] ? sub.options[0] : null) : getOption(sub, state.sf[sub.id]);
+      let mod = active ? (active.mod || 0) : 0;
+      if (sub.id === 'gezielt') mod = 0;
+      box.innerHTML =
+        '<div class="sf-head"><strong>' + sub.title + '</strong>' +
+        (sub.type !== 'toggle' || state.sf[sub.id] ? '<span class="group-sum">' + (mod ? fmt(mod) : '±0') + '</span>' : '') + '</div>' +
+        (sub.note ? '<p class="group-note">' + sub.note + '</p>' : '') +
+        '<div class="options"></div>';
+      sec.appendChild(box);
+      const opts = box.querySelector('.options');
+      for (const o of sub.options) {
+        const btn = document.createElement('button');
+        const isActive = sub.type === 'toggle' ? !!state.sf[sub.id] : state.sf[sub.id] === o.id;
+        btn.className = 'opt' + (isActive ? ' active' : '') + (sub.type === 'toggle' ? ' toggle' : '');
+        btn.innerHTML = o.label + (o.sub ? '<small>' + o.sub + '</small>' : '') +
+          (o.mod ? '<span class="val">' + fmt(o.mod) + '</span>' : '');
+        btn.addEventListener('click', () => {
+          if (sub.type === 'toggle') state.sf[sub.id] = !state.sf[sub.id];
+          else state.sf[sub.id] = o.id;
+          saveState();
+          render();
+        });
+        opts.appendChild(btn);
+      }
+    }
+  }
+  wrap.appendChild(sec);
 }
 
 document.getElementById('btnReset').addEventListener('click', () => {

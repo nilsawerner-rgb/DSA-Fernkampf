@@ -17,6 +17,13 @@ FK-Probe wird live berechnet und aufgeschlüsselt.
 - Zielen: 1 Aktion +2, 2 Aktionen +4
 - Schuss ins Kampfgetümmel: –2
 
+Optional zuschaltbare Sonderfertigkeiten / Manöver (DSA 4.1, Kodex des Schwertes / Aventurisches Kompendium):
+- Scharfschütze I–II (passiv): senkt die summierten Erschwernisse aus Distanz, Größe und Bewegung um 2 bzw. 4
+- Riskanter Schuss: bis zu 4 Punkte Erschwernis ignorieren
+- Präziser Schuss/Wurf I–III: –2/–4/–6 auf FK, dafür +2/+4/+6 TP
+- Kernschuss I–III (Schuss aus der Angriffsdistanz): –4/–2/±0
+- Gezielter Schuss: Regler für angesagte TP (max 4), je TP –3 auf FK und +1 TP; mit Meisterschütze nur –2 je TP
+
 Optional kann der Basis-FK des Schützen eingetragen werden; der effektive FK
  wird mit ausgegeben. Auswahl und FK-Wert werden lokal im Browser gespeichert
 (localStorage).

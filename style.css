@@ -159,6 +159,36 @@ main {
 .opt.active .val { background: rgba(255,255,255,0.25); }
 .opt.toggle { flex-basis: 100%; }
 
+.sf-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card-alt);
+}
+.sf-item:last-child { border-bottom: none; }
+.sf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1rem;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.slider-row input[type="range"] {
+  flex: 1;
+  min-height: 44px;
+  accent-color: var(--chip-active);
+}
+.slider-val {
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 64px;
+  text-align: right;
+  color: var(--accent);
+}
+
 .breakdown-card {
   background: var(--card);
   border-radius: var(--radius);
