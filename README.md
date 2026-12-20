@@ -1,67 +1,66 @@
 # DSA 4.1 Kampf-Rechner
 
 Statische, tablet-optimierte Web-App (reines HTML/CSS/JS, ohne Backend und ohne
-Abhängigkeiten) mit zwei Rechnern (Tabs): Fernkampf und Nahkampf. Alle
-Erschwernisse und Erleichterungen als große Touch-Optionen; die kumulierte
-Modifikation auf die Probe wird live berechnet und aufgeschlüsselt.
+Abhängigkeiten) mit zwei Rechnern: **Fernkampf** und **Nahkampf**. Alle Zuschläge
+sind große Touch-Schaltflächen; das Ergebnis wird live berechnet und aufgeschlüsselt.
 
-## Nahkampf-Rechner (DSA 4.1)
+Alle Werte stammen aus **Wege des Schwertes** (DSA 4.1, 2. Auflage 2011). Die
+Vorzeichen folgen dem Regelwerk: **positiv = Zuschlag (erschwert)**, negativ =
+Erleichterung. Mit eingetragenem FK-/AT-/PA-Wert zeigt der Rechner direkt, welcher
+W20-Wurf gelingt.
 
-- Kampfgetümmel: –2
-- Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8 (wirkt auf die AT)
-- Position des Angreifers: höher +2 / niedriger –2
-- Zustand des Angreifers: kniend –2, liegend –4
-- Bewegung des Angreifers: gehen –2, rennen –4
-- Zustand des Ziels: liegend +2, wehrlos +4
-- Sicht: Stufe 1 –2, Stufe 2 –4, Stufe 3 –6, Stufe 4 (unsichtbar) = nur Glückstreffer
-- Kampf vom Reittier: mit SF Reitkampf ±0, ohne –2
+## Fernkampf (WdS S. 93–99, Waffenliste S. 130)
 
-Sonderfertigkeiten / Manöver (DSA 4.1, Wege des Schwertes / MBK):
-- Wuchtschlag: Ansage X –X auf AT, +X TP (ohne SF nur halbe Ansage)
-- Finte: Ansage X –X auf AT, –X auf die Abwehr (PA/Ausweichen) des Ziels
-- Sturmangriff: –4 AT (4 Schritt Anlauf, Reaktion aufgeben), TP +4 + GS
-- Hammerschlag: –8 AT (höhere INI, kein Schild beim Ziel, Reaktion aufgeben), TP inkl. Aufschlägen verdreifacht, keine Parade möglich
-- Angriff zum Niederwerfen: –4 AT; TP > KK: KK-Probe (misslungen: am Boden, INI –2W6), TP > 2×KK automatisch am Boden
-- Todesstoß: –8 AT (Dolche/Fechtwaffen/Speere, + halber RS des Ziels), RS wird umgangen, TP verdoppelt, mind. 2 Wunden
-- Gezielter Stich: –4 AT (Dolche/Fechtwaffen/Speere, + halber RS), RS wird umgangen, mind. 1 Wunde
-- Betäubungsschlag: Stäbe –2, Hiebwaffen/Kettenstäbe –4, andere Waffen –8 (TP(A) –2); SP(A) > KO: KO-Probe, sonst 1W6 SR bewusstlos, > 2×KO sofort
-- Befreiungsschlag: –4 je Gegner (max. 3, Reaktion aufgeben), Gegner: TP, INI –1W6, um 1 DK zurückgedrängt
-- Entwaffnen: –8 AT (benötigt SF Finte, kein Schild), Ziel: KK+8-Probe, sonst Waffe verloren
-- Umreißen: –8 AT (kein Schild/Parierwaffe), Ziel nur eingeschränkt reagierbar, sonst GE-Probe, sonst am Boden
-- Schildspalter: –8 AT (um den PA-Bonus des Schildes erleichtert), Bruchtest +4 für den Schild
+- **Waffe (optional)**: alle Fernwaffen der Waffenliste. Mit Schrittzahl wird die
+  Entfernungsklasse automatisch bestimmt und der TP-Modifikator der Reichweite
+  angezeigt. Waffen ohne Klasse „sehr nah“ werden berücksichtigt.
+- **Entfernung**: sehr nah −2, nah ±0, mittel +4, weit +8, extrem weit +12
+- **Zielgröße**: winzig +8, sehr klein +6, klein +4, mittel +2, groß ±0, sehr groß −2;
+  je Klasse kleiner als winzig weitere +2
+- Folgende Umstände verschieben die **effektive Zielgröße** (Klassen werden summiert):
+  - Deckung: halb (großer Schild) 1 kleiner, dreiviertel (sehr großer Schild) 2 kleiner
+  - Bewegung: unbeweglich 2 größer, stillstehend 1 größer, leicht ±0, schnell 1 kleiner,
+    sehr schnell / Haken 2 kleiner
+  - Licht: Dämmerung 1, Mondlicht 2, Sternenlicht 3, Finsternis 4 kleiner;
+    unsichtbares Ziel 4 kleiner; Dunst 1, Nebel 2 kleiner
+  - Dämmerungssicht / Nachtsicht halbieren, Nachtblind verdoppelt den Lichtzuschlag
+- **Kampfgetümmel**: +2 pro Beteiligtem, im Handgemenge +3 (kein Bewegungsmodifikator)
+- **Schnellschuss** +2 (Scharfschütze +1, Meisterschütze ±0); **zweiter Schuss** +4 / Wurf +2
+- **Zielen**: −1 je 2 Aktionen (Scharf-/Meisterschütze je Aktion), max. −4, senkt nur
+  andere Zuschläge
+- **Fernkampfangriff mit Ansage**: halbe Ansage als TP (Scharf-/Meisterschütze volle),
+  zusätzliche Aktionen werden angezeigt
+- **Trefferzonen** (optional): gezielter Schuss für Zwei- und Vierbeiner nach SF-Stufe
+- Seitenwind +4/+8, Steilschuss nach unten +2 / oben +4 (Wurf +8), unter Wasser +3,
+  persönliche Fernwaffe, Entfernungssinn
+- **Vom Reittier**: stehend +2 (nicht Armbrust), Schritt +4, Trab unmöglich, Galopp +8,
+  ohne Sattel +4; Wurfwaffen und SF Berittener Schütze halbieren
+- **Improvisierte Wurfwaffen**: +3 je Größenklasse ab sehr groß ±0
+- Übersteigen die Zuschläge den FK-Wert, geht der Schuss automatisch daneben (Hinweis).
 
-Nicht abgebildet sind Mehrfachangriffe (Klingensturm, Doppelangriff, Tod von
-Links) und mehr Kampfrunden laufende Manöver (Ausfall), da sie über die
-Einzel-Proben-Berechnung dieses Rechners hinausgehen.
+## Nahkampf (WdS S. 57–66, 100–104)
 
-Optional kann der Basis-AT des Angreifers eingetragen werden; die effektive AT
-wird mit ausgegeben. Auswahl und AT-Wert werden lokal im Browser gespeichert
-(localStorage). Der aktive Tab wird ebenfalls gemerkt.
+Getrennte Zuschläge auf **AT und PA**.
 
-## Fernkampf-Rechner (DSA 4.1)
+- **Manöver**: Ausfall, Sturmangriff, Hammerschlag, Niederwerfen, Todesstoß und
+  Gezielter Stich (mit RS und Schild-WM des Gegners), Betäubungsschlag,
+  Stumpfer Schlag, Befreiungsschlag, Entwaffnen, Umreißen, Schildspalter, jeweils
+  mit ihren Wirkungen und Hinweisen, ob Wuchtschlag/Finte kombinierbar sind
+- **Wuchtschlag / Finte** als Ansage; ohne SF halbe Wirkung, mit SF volle
+- Warnung, wenn die gesamte Ansage den AT-Wert übersteigt
+- **Position**: kniend +1/+1, liegend +3/+3; Gegner kniend AT −1, am Boden −3,
+  fliegend +2/+4, überrumpelt −5, wehrlos −8, unbeweglich −10; Überzahl; falsche Hand
+- **Sicht**: Mondlicht +3, Sternenlicht +5, Dunkelheit +8, unsichtbar +6 (je AT/PA),
+  mit Dämmerungssicht / Nachtsicht
+- **Umgebung**: Wasser (mit SF Kampf im Wasser), beengte Umgebung nach Waffenart
+- **Kampf zu Pferd**: Reiterkampf AT −3, Zweihandwaffe gegen Fußkämpfer +8,
+  Fußkämpfer gegen Reiter +3 / gegen Pferd −3, Zweihand/Schild vom Pferd
 
-- Distanz: nah +2 / mittel ±0 / weit –2 (plus TP-Modifikator +1/–1)
-- Zielgröße: winzig –8, klein –4, mittel ±0, groß +4, riesig +8
-- Deckung: halb = Ziel eine Größenkategorie kleiner, voll = zwei kleiner
-- Bewegung des Ziels: still +2, leicht ±0, schnell –2; Haken zusätzlich –4
-- Bewegung des Schützen: gehen –2, rennen –4
-- Sicht: Stufe 1 –2, Stufe 2 –4, Stufe 3 –6, Stufe 4 (unsichtbar) = nur Glückstreffer
-- Fernkampf vom Reittier: Schritt –4, Trab = nur Glückstreffer, Galopp –8
-- Zielen: 1 Aktion +2, 2 Aktionen +4
-- Schuss ins Kampfgetümmel: –2
-
-Optional zuschaltbare Sonderfertigkeiten / Manöver (DSA 4.1, Kodex des Schwertes / Aventurisches Kompendium):
-- Scharfschütze I–II (passiv): senkt die summierten Erschwernisse aus Distanz, Größe und Bewegung um 2 bzw. 4
-- Riskanter Schuss: bis zu 4 Punkte Erschwernis ignorieren
-- Präziser Schuss/Wurf I–III: –2/–4/–6 auf FK, dafür +2/+4/+6 TP
-- Kernschuss I–III (Schuss aus der Angriffsdistanz): –4/–2/±0
-- Gezielter Schuss: Regler für angesagte TP (max 4), je TP –3 auf FK und +1 TP; mit Meisterschütze nur –2 je TP
-
-Optional kann der Basis-FK des Schützen eingetragen werden; der effektive FK
- wird mit ausgegeben. Auswahl und FK-Wert werden lokal im Browser gespeichert
-(localStorage).
+Alle Eingaben und Kampfwerte werden lokal im Browser gespeichert (localStorage).
+Seltener gebrauchte Abschnitte sind einklappbar.
 
 ## Nutzung
 
-Ordner z. B. ins Webroot kopieren und `index.html` aufrufen, oder lokal direkt
-im Browser öffnen. Optimiert für Touch/Tablet (große Schaltflächen ab 52 px).
+Ordner z. B. ins Webroot kopieren und `index.html` aufrufen oder lokal direkt im
+Browser öffnen. Optimiert für Touch/Tablet (Schaltflächen ab 48 px, im Querformat
+zweispaltig).
